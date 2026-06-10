@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: support-crm
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_NAME
+        value: Support CRM
+      - key: APP_ENV
+        value: production
+      - key: API_PREFIX
+        value: /api
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: SUPABASE_TICKETS_TABLE
+        value: tickets
+      - key: SUPABASE_NOTES_TABLE
+        value: notes
+      - key: SUPABASE_TICKET_SUFFIX_RPC
+        value: get_max_ticket_suffix
+
